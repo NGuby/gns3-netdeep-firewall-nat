@@ -2,6 +2,8 @@
 
 A school networking project: a virtual lab with two zones, WAN and LAN, separated by a **Netdeep Secure** firewall that protects a Debian web server running Apache.
 
+The official [GNS3 appliance registry](https://github.com/GNS3/gns3-registry) had no Netdeep Secure template (checked in December 2026), so **I created one myself** for this project.
+
 > **Credits:** huge thanks to [Netdeep Tecnologia](https://www.netdeep.com.br) for giving me a free 30-day Netdeep Secure license for this project! 🙏
 
 ## Goals
@@ -20,6 +22,24 @@ A school networking project: a virtual lab with two zones, WAN and LAN, separate
 | Web server (Debian) | ens3 | 192.168.48.10/24 | LAN |
 | Client | ens3 | 192.168.122.20/24 | WAN |
 | GNS3 NAT node | | 192.168.122.1 (gateway) | Internet |
+
+## The Netdeep Secure template for GNS3
+
+Since there was no ready-made template, I built it from the firewall's virtual machine disk:
+
+1. Convert the disk to qcow2 with `qemu-img convert`.
+2. Create a new QEMU template in GNS3 that uses the converted disk.
+3. Apply these settings:
+
+| Setting | Value |
+|---|---|
+| Type | QEMU |
+| Disk format | qcow2 |
+| Network adapters | 2 (WAN and LAN) |
+| Adapter type | e1000 |
+| Console | VNC |
+
+The firewall image is not included in this repository: get it from [Netdeep](https://www.netdeep.com.br).
 
 ## Configuration
 
